@@ -65,38 +65,32 @@ namespace
 {
 struct MainPanelTool {
     int id;
-    const char* bitmap;
     const char* label;
     const char* help = nullptr;
-    wxItemKind kind = wxITEM_NORMAL;
-    bool separatorAfter = false;
 };
 
 constexpr MainPanelTool MAIN_PANEL_TOOLS[] = {
-    {ID_GENERATE_CODE, "generate-code", wxTRANSLATE("Generate Code"), nullptr, wxITEM_NORMAL, true},
-    {ID_SHOW_PREVIEW, "preview", wxTRANSLATE("Show Preview..."), wxTRANSLATE("Show Preview")},
-    {ID_CANCEL_PREVIEW, "cancel", wxTRANSLATE("Close Preview..."), wxTRANSLATE("Close Preview"), wxITEM_NORMAL, true},
-    {ID_DELETE_NODE, "delete", wxTRANSLATE("Delete Item"), nullptr, wxITEM_NORMAL, true},
-    {ID_TOOL_ALIGN_LEFT, "align-left", wxTRANSLATE("Align Left"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_ALIGN_HCENTER, "align-center-horizontal", wxTRANSLATE("Align Center"),
-     wxTRANSLATE("Align Center Horizontally"), wxITEM_CHECK},
-    {ID_TOOL_ALIGN_RIGHT, "align-right", wxTRANSLATE("Align Right"), nullptr, wxITEM_CHECK, true},
-    {ID_TOOL_ALIGN_TOP, "align-top", wxTRANSLATE("Align Top"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_ALIGN_VCENTER, "align-center-vertical", wxTRANSLATE("Align Middle"), wxTRANSLATE("Align Center Vertically"),
-     wxITEM_CHECK},
-    {ID_TOOL_ALIGN_BOTTOM, "align-bottom", wxTRANSLATE("Align Bottom"), nullptr, wxITEM_CHECK, true},
-    {ID_TOOL_BORDER_ALL, "wxall", wxTRANSLATE("All Borders"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_BORDER_LEFT, "border-left", wxTRANSLATE("Left Border"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_BORDER_TOP, "border-top", wxTRANSLATE("Top Border"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_BORDER_RIGHT, "border-right", wxTRANSLATE("Right Border"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_BORDER_BOTTOM, "border-bottom", wxTRANSLATE("Bottom Border"), nullptr, wxITEM_CHECK, true},
-    {ID_TOOL_PROP1, "proportion-1", wxTRANSLATE("Set Sizer Proportion to 1"), nullptr, wxITEM_CHECK},
-    {ID_TOOL_WXEXPAND, "expand", wxTRANSLATE("Expand Item"), nullptr, wxITEM_CHECK, true},
-    {ID_MOVE_NODE_UP, "move-up", wxTRANSLATE("Move Up")},
-    {ID_MOVE_NODE_DOWN, "move-down", wxTRANSLATE("Move Down")},
-    {ID_MOVE_NODE_INTO_SIZER, "move-left", wxTRANSLATE("Move Left"), wxTRANSLATE("Move Left into parent sizer")},
-    {ID_MOVE_NODE_INTO_SIBLING, "move-upper-right", wxTRANSLATE("Move Right"),
-     wxTRANSLATE("Move Right into a sibling sizer")},
+    {GUICraftMainPanelBase::ID_GENERATE_CODE, wxTRANSLATE("Generate Code"), nullptr},
+    {GUICraftMainPanelBase::ID_SHOW_PREVIEW, wxTRANSLATE("Show Preview..."), wxTRANSLATE("Show Preview")},
+    {GUICraftMainPanelBase::ID_CANCEL_PREVIEW, wxTRANSLATE("Close Preview..."), wxTRANSLATE("Close Preview")},
+    {GUICraftMainPanelBase::ID_DELETE_NODE, wxTRANSLATE("Delete Item"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_LEFT, wxTRANSLATE("Align Left"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_HCENTER, wxTRANSLATE("Align Center"), wxTRANSLATE("Align Center Horizontally")},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_RIGHT, wxTRANSLATE("Align Right"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_TOP, wxTRANSLATE("Align Top"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_VCENTER, wxTRANSLATE("Align Middle"), wxTRANSLATE("Align Center Vertically")},
+    {GUICraftMainPanelBase::ID_TOOL_ALIGN_BOTTOM, wxTRANSLATE("Align Bottom"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_BORDER_ALL, wxTRANSLATE("All Borders"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_BORDER_LEFT, wxTRANSLATE("Left Border"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_BORDER_TOP, wxTRANSLATE("Top Border"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_BORDER_RIGHT, wxTRANSLATE("Right Border"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_BORDER_BOTTOM, wxTRANSLATE("Bottom Border"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_PROP1, wxTRANSLATE("Set Sizer Proportion to 1"), nullptr},
+    {GUICraftMainPanelBase::ID_TOOL_WXEXPAND, wxTRANSLATE("Expand Item"), nullptr},
+    {GUICraftMainPanelBase::ID_MOVE_NODE_UP, wxTRANSLATE("Move Up"), nullptr},
+    {GUICraftMainPanelBase::ID_MOVE_NODE_DOWN, wxTRANSLATE("Move Down"), nullptr},
+    {GUICraftMainPanelBase::ID_MOVE_NODE_INTO_SIZER, wxTRANSLATE("Move Left"), wxTRANSLATE("Move Left into parent sizer")},
+    {GUICraftMainPanelBase::ID_MOVE_NODE_INTO_SIBLING, wxTRANSLATE("Move Right"), wxTRANSLATE("Move Right into a sibling sizer")},
 };
 
 struct OutputDirectoryLocker {
@@ -751,7 +745,7 @@ void PrepareMenu(wxMenu& menu, const wxcWidget* item, bool standAlone)
         if (menu.GetMenuItemCount() != 0) {
             menu.AppendSeparator();
         }
-        menu.Append(ID_GENERATE_CODE, _("Generate code..."));
+        menu.Append(GUICraftMainPanelBase::ID_GENERATE_CODE, _("Generate code..."));
     }
 
     if (flags & MT_TIMER) {
@@ -788,12 +782,12 @@ void PrepareMenu(wxMenu& menu, const wxcWidget* item, bool standAlone)
         if (menu.GetMenuItemCount() != 0) {
             menu.AppendSeparator();
         }
-        menu.Append(ID_MOVE_NODE_UP, _("Move Up"));
-        menu.Append(ID_MOVE_NODE_DOWN, _("Move Down"));
-        menu.Append(ID_MOVE_NODE_INTO_SIZER, _("Move Left into Higher Sizer"));
-        menu.Append(ID_MOVE_NODE_INTO_SIBLING, _("Move Right into Sibling Sizer"));
+        menu.Append(GUICraftMainPanelBase::ID_MOVE_NODE_UP, _("Move Up"));
+        menu.Append(GUICraftMainPanelBase::ID_MOVE_NODE_DOWN, _("Move Down"));
+        menu.Append(GUICraftMainPanelBase::ID_MOVE_NODE_INTO_SIZER, _("Move Left into Higher Sizer"));
+        menu.Append(GUICraftMainPanelBase::ID_MOVE_NODE_INTO_SIBLING, _("Move Right into Sibling Sizer"));
         menu.AppendSeparator();
-        menu.Append(ID_DELETE_NODE, _("Delete"));
+        menu.Append(GUICraftMainPanelBase::ID_DELETE_NODE, _("Delete"));
     }
 
     if (item && item->GetType() == ID_WXSTDDLGBUTTONSIZER) {
@@ -825,87 +819,30 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
     m_toolBox = new ToolBoxPanel(m_panelToolBox, this);
     m_panelToolBox->GetSizer()->Add(m_toolBox, 0, wxEXPAND);
 
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_GENERATE_CODE, _("Generate Code"), bmps.Bitmap("generate-code"), _("Generate Code"));
-    m_toolbar->AddSeparator();
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_SHOW_PREVIEW, _("Show Preview..."), bmps.Bitmap("preview"), _("Show Preview"));
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_CANCEL_PREVIEW, _("Close Preview..."), bmps.Bitmap("cancel"), _("Close Preview"));
-    m_toolbar->AddSeparator();
+    auto* toolBarItem_generate_code = m_toolbar->FindTool(ID_GENERATE_CODE);
+    toolBarItem_generate_code->SetHasDropDown(true);
+    clAuiToolBarArt::SetBitMap(*toolBarItem_generate_code, bmps.Bitmap("generate-code"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_SHOW_PREVIEW), bmps.Bitmap("preview"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_CANCEL_PREVIEW), bmps.Bitmap("cancel"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_DELETE_NODE), bmps.Bitmap("delete"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_LEFT), bmps.Bitmap("align-left"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_HCENTER), bmps.Bitmap("align-center-horizontal"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_RIGHT), bmps.Bitmap("align-right"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_TOP), bmps.Bitmap("align-top"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_VCENTER), bmps.Bitmap("align-center-vertical"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_ALIGN_BOTTOM), bmps.Bitmap("align-bottom"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_BORDER_ALL), bmps.Bitmap("wxall"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_BORDER_LEFT), bmps.Bitmap("border-left"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_BORDER_TOP), bmps.Bitmap("border-top"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_BORDER_RIGHT), bmps.Bitmap("border-right"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_BORDER_BOTTOM), bmps.Bitmap("border-bottom"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_PROP1), bmps.Bitmap("proportion-1"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_TOOL_WXEXPAND), bmps.Bitmap("expand"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_MOVE_NODE_UP), bmps.Bitmap("move-up"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_MOVE_NODE_DOWN), bmps.Bitmap("move-down"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_MOVE_NODE_INTO_SIZER), bmps.Bitmap("move-left"));
+    clAuiToolBarArt::SetBitMap(*m_toolbar->FindTool(ID_MOVE_NODE_INTO_SIBLING), bmps.Bitmap("move-upper-right"));
 
-    clAuiToolBarArt::AddTool(m_toolbar, ID_DELETE_NODE, _("Delete Item"), bmps.Bitmap("delete"), _("Delete Item"));
-    m_toolbar->AddSeparator();
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_ALIGN_LEFT, _("Align Left"), bmps.Bitmap("align-left"), _("Align Left"), wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_ALIGN_HCENTER,
-                             _("Align Center"),
-                             bmps.Bitmap("align-center-horizontal"),
-                             _("Align Center Horizontally"),
-                             wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_ALIGN_RIGHT, _("Align Right"), bmps.Bitmap("align-right"), _("Align Right"), wxITEM_CHECK);
-    m_toolbar->AddSeparator();
-
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_ALIGN_TOP, _("Align Top"), bmps.Bitmap("align-top"), _("Align Top"), wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_ALIGN_VCENTER,
-                             _("Align Middle"),
-                             bmps.Bitmap("align-center-vertical"),
-                             _("Align Center Vertically"),
-                             wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_ALIGN_BOTTOM,
-                             _("Align Bottom"),
-                             bmps.Bitmap("align-bottom"),
-                             _("Align Bottom"),
-                             wxITEM_CHECK);
-    m_toolbar->AddSeparator();
-
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_BORDER_ALL, _("All Borders"), bmps.Bitmap("wxall"), _("All Borders"), wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_BORDER_LEFT, _("Left Border"), bmps.Bitmap("border-left"), _("Left Border"), wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_BORDER_TOP, _("Top Border"), bmps.Bitmap("border-top"), _("Top Border"), wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_BORDER_RIGHT,
-                             _("Right Border"),
-                             bmps.Bitmap("border-right"),
-                             _("Right Border"),
-                             wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_BORDER_BOTTOM,
-                             _("Bottom Border"),
-                             bmps.Bitmap("border-bottom"),
-                             _("Bottom Border"),
-                             wxITEM_CHECK);
-
-    m_toolbar->AddSeparator();
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_TOOL_PROP1,
-                             _("Set Sizer Proportion to 1"),
-                             bmps.Bitmap("proportion-1"),
-                             _("Set Sizer Proportion to 1"),
-                             wxITEM_CHECK);
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_TOOL_WXEXPAND, _("Expand Item"), bmps.Bitmap("expand"), _("Expand Item"), wxITEM_CHECK);
-    m_toolbar->AddSeparator();
-
-    clAuiToolBarArt::AddTool(m_toolbar, ID_MOVE_NODE_UP, _("Move Up"), bmps.Bitmap("move-up"), _("Move Up"));
-    clAuiToolBarArt::AddTool(m_toolbar, ID_MOVE_NODE_DOWN, _("Move Down"), bmps.Bitmap("move-down"), _("Move Down"));
-    clAuiToolBarArt::AddTool(
-        m_toolbar, ID_MOVE_NODE_INTO_SIZER, _("Move Left"), bmps.Bitmap("move-left"), _("Move Left into parent sizer"));
-    clAuiToolBarArt::AddTool(m_toolbar,
-                             ID_MOVE_NODE_INTO_SIBLING,
-                             _("Move Right"),
-                             bmps.Bitmap("move-upper-right"),
-                             _("Move Right into a sibling sizer"));
-
-    wxAuiToolBarItem* item = m_toolbar->FindTool(ID_GENERATE_CODE);
-    item->SetHasDropDown(true);
     m_toolbar->Realize();
 
     m_propertiesPage = new PropertiesSheet(m_panelProperties);
